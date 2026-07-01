@@ -1,0 +1,6 @@
+{
+  "name": "Sect Mountain Defense",
+  "description": "An elegant Taoist tower defense game where you deploy spiritual arrays and disciples to defend the sect gate against demonic incursions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
