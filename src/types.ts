@@ -3,12 +3,21 @@ export interface Position {
   y: number;
 }
 
-export type TowerType = 
-  | 'OuterDisciple' | 'InnerFireDisciple' | 'WaterArtsDisciple' 
-  | 'SwordFormation' | 'FlyingSwordArray' | 'ThousandSwords' 
-  | 'FrostArray' | 'GlacialDomain' | 'AbsoluteZero' 
-  | 'ThunderTalisman' | 'HeavenlyTribulation' 
-  | 'SectElder' | 'GrandElder' | 'Patriarch';
+export type TowerType =
+  | 'OuterDisciple'
+  | 'InnerFireDisciple'
+  | 'WaterArtsDisciple'
+  | 'SwordFormation'
+  | 'FlyingSwordArray'
+  | 'ThousandSwords'
+  | 'FrostArray'
+  | 'GlacialDomain'
+  | 'AbsoluteZero'
+  | 'ThunderTalisman'
+  | 'HeavenlyTribulation'
+  | 'SectElder'
+  | 'GrandElder'
+  | 'Patriarch';
 
 export type TargetPriority = 'First' | 'Last' | 'Strongest' | 'Closest';
 
@@ -36,8 +45,8 @@ export interface TowerStats {
   description: string;
   upgrades?: TowerType[];
   effects?: StatusEffectData[];
-  
-  // Configuration-driven visual elements for future updates
+
+  // Configuration-driven visual elements
   visualType: TowerVisualType;
   projectileType: ProjectileVisualType;
   innerColor: string;
@@ -53,7 +62,13 @@ export interface TowerData extends TowerStats {
   targetPriority: TargetPriority;
 }
 
-export type EnemyType = 'Tier1Enemy' | 'DemonicScout' | 'RogueCultivator' | 'ArmoredDisciple' | 'BeastTideWolf' | 'DemonicGeneral';
+export type EnemyType =
+  | 'Tier1Enemy'
+  | 'DemonicScout'
+  | 'RogueCultivator'
+  | 'ArmoredDisciple'
+  | 'BeastTideWolf'
+  | 'DemonicGeneral';
 
 export type EnemyVisualShape = 'circle' | 'scout' | 'boss';
 
@@ -65,7 +80,8 @@ export interface EnemyStats {
   reward: number;
   color: string;
   radius: number;
-  
+  description?: string;
+
   // Configuration-driven visual elements
   shape: EnemyVisualShape;
 }
@@ -76,6 +92,7 @@ export interface EnemyData extends EnemyStats {
   pathIndex: number;
   maxHealth: number;
   effects: StatusEffect[];
+  hitFlashTimer?: number;
 }
 
 export interface ProjectileData {
@@ -86,13 +103,24 @@ export interface ProjectileData {
   speed: number;
   color: string;
   sourceType?: TowerType;
-  projectileType?: ProjectileVisualType; // Derived or config-based
+  projectileType?: ProjectileVisualType;
   angle?: number;
   effects?: StatusEffectData[];
 }
 
+export interface FloatingTextData {
+  id: string;
+  text: string;
+  position: Position;
+  color: string;
+  age: number;
+  duration: number;
+  kind: 'damage' | 'reward' | 'effect';
+}
+
 export interface Wave {
   id: number;
+  title?: string;
   enemies: { type: EnemyType; count: number; interval: number }[];
 }
 
@@ -121,9 +149,16 @@ export interface GameState {
   towers: TowerData[];
   enemies: EnemyData[];
   projectiles: ProjectileData[];
+  floatingTexts: FloatingTextData[];
   selectedTower: TowerData | null;
   selectedGrid: Position | null;
   codexEntry?: string;
+
+  // UI & Audio state
+  isMuted: boolean;
+  isCodexOpen: boolean;
+  showTitleScreen: boolean;
+  waveBannerTimer: number;
 
   // Abilities
   lightningStrikeCooldown: number;
@@ -131,12 +166,13 @@ export interface GameState {
   isGlobalFreezeActive: boolean;
   globalFreezeTimer: number;
 
-  // Store internal counters & spawning queue to eliminate module-scope let variables
+  // Store internal counters & spawning queue
   enemySpawnQueue: SpawnQueueItem[];
   spawnTimer: number;
   enemyIdCounter: number;
   projIdCounter: number;
   towerIdCounter: number;
+  floatingTextIdCounter: number;
 
   // Placeholder for future hooks
   sectId?: string;
